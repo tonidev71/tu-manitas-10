@@ -1,0 +1,1145 @@
+
+/* =========================================
+   TU MANITAS 10 - ESTILOS GENERALES
+========================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap');
+
+:host {
+  display: block;
+  font-family: 'Montserrat', sans-serif;
+  color: #172D3B;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.contenedor {
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.etiqueta {
+  display: inline-block;
+  color: #B77D12;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-bottom: 20px;
+}
+
+/* =========================================
+   CABECERA Y MENÚ
+========================================= */
+
+.cabecera {
+  background: #172D3B;
+  padding: 22px 0;
+  position: relative;
+  z-index: 1000;
+}
+
+.navegacion {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 25px;
+}
+
+.logo {
+  color: white;
+  font-size: 23px;
+  font-weight: 800;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.logo span {
+  color: #F5B942;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  transition: color .3s;
+}
+
+nav a:hover {
+  color: #F5B942;
+}
+
+/* BOTÓN DE TRES RAYITAS */
+
+.menu-movil {
+  display: none;
+  width: 45px;
+  height: 42px;
+  background: transparent;
+  border: 2px solid #F5B942;
+  border-radius: 7px;
+  cursor: pointer;
+  padding: 8px;
+}
+
+.menu-movil span {
+  display: block;
+  width: 100%;
+  height: 3px;
+  background: #F5B942;
+  margin: 4px 0;
+  border-radius: 3px;
+}
+
+/* =========================================
+   PORTADA
+========================================= */
+
+.hero {
+  background: #F4F6F7;
+  padding: 85px 0;
+}
+
+.hero-contenido {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  align-items: center;
+  gap: 60px;
+}
+
+.hero-texto h1 {
+  font-size: clamp(34px, 4vw, 52px);
+  line-height: 1.2;
+  margin-bottom: 25px;
+}
+
+.hero-texto h1 span {
+  color: #D99B25;
+}
+
+.hero-texto > p {
+  color: #64727A;
+  line-height: 1.8;
+  font-size: 15px;
+  margin-bottom: 25px;
+}
+
+.nombre-manitas {
+  color: #172D3B;
+  font-size: 19px;
+  font-weight: 800;
+  margin: 18px 0 15px;
+}
+
+.precio-hero {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.precio-hero strong {
+  font-size: 55px;
+  color: #172D3B;
+}
+
+.precio-hero span {
+  font-weight: 700;
+  font-size: 17px;
+}
+
+.ventajas {
+  line-height: 2;
+  font-size: 14px;
+  color: #42545D;
+  margin-bottom: 30px;
+}
+
+.boton-principal {
+  display: inline-block;
+  background: #F5B942;
+  color: #172D3B;
+  text-decoration: none;
+  padding: 17px 30px;
+  border-radius: 6px;
+  font-weight: 800;
+  font-size: 13px;
+  transition: .3s;
+}
+
+.boton-principal:hover {
+  background: #E5A725;
+  transform: translateY(-3px);
+}
+
+.hero-imagen {
+  position: relative;
+}
+
+.hero-imagen img {
+  display: block;
+  width: 100%;
+  height: 430px;
+  object-fit: cover;
+  border-radius: 15px;
+  box-shadow: 0 15px 40px #172D3B25;
+}
+
+.imagen-etiqueta {
+  position: absolute;
+  bottom: 25px;
+  left: -20px;
+  background: #F5B942;
+  padding: 20px 25px;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.imagen-etiqueta strong {
+  font-size: 28px;
+}
+
+.imagen-etiqueta span {
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* =========================================
+   TÍTULOS DE SECCIÓN
+========================================= */
+
+.titulo-seccion,
+.titulo-confianza,
+.titulo-opiniones,
+.titulo-preguntas {
+  text-align: center;
+  max-width: 750px;
+  margin: 0 auto 50px;
+}
+
+.titulo-seccion h2,
+.precios h2,
+.zona h2,
+.contacto h2 {
+  font-size: 36px;
+  margin-bottom: 15px;
+}
+
+.titulo-seccion p,
+.zona p,
+.contacto p {
+  color: #718087;
+  line-height: 1.8;
+}
+
+/* =========================================
+   POR QUÉ ELEGIRNOS
+========================================= */
+
+.confianza {
+  padding: 85px 7%;
+  background: #F4F6F7;
+}
+
+.titulo-confianza h2,
+.titulo-opiniones h2,
+.titulo-preguntas h2 {
+  color: #172D3B;
+  font-size: 32px;
+  margin: 18px 0;
+}
+
+.titulo-confianza h2 span,
+.titulo-opiniones h2 span,
+.titulo-preguntas h2 span {
+  color: #D69B22;
+}
+
+.titulo-confianza p,
+.titulo-opiniones p,
+.titulo-preguntas p {
+  color: #64727A;
+  line-height: 1.7;
+}
+
+.confianza-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+}
+
+.confianza-card {
+  background: white;
+  padding: 30px 22px;
+  border-radius: 14px;
+  text-align: center;
+  box-shadow: 0 8px 25px #172D3B0D;
+  transition: .3s;
+}
+
+.confianza-card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 12px 30px #172D3B18;
+}
+
+.confianza-icono {
+  font-size: 38px;
+  margin-bottom: 18px;
+}
+
+.confianza-card h3 {
+  color: #172D3B;
+  font-size: 17px;
+  margin-bottom: 12px;
+}
+
+.confianza-card p {
+  color: #64727A;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* =========================================
+   OPINIONES
+========================================= */
+
+.opiniones {
+  padding: 85px 7%;
+  background: white;
+}
+
+.opiniones-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.opinion-card {
+  padding: 32px 25px;
+  background: #F4F6F7;
+  border-radius: 15px;
+  text-align: center;
+  border: 1px solid #E5E9EC;
+  transition: .3s;
+}
+
+.opinion-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 30px #172D3B12;
+}
+
+.opinion-estrellas {
+  color: #D69B22;
+  font-size: 23px;
+  letter-spacing: 3px;
+  margin-bottom: 20px;
+}
+
+.opinion-icono {
+  font-size: 35px;
+  margin-bottom: 15px;
+}
+
+.opinion-card h3 {
+  color: #172D3B;
+  font-size: 19px;
+  margin-bottom: 12px;
+}
+
+.opinion-card p {
+  color: #64727A;
+  font-size: 14px;
+  line-height: 1.7;
+  min-height: 72px;
+}
+
+.opinion-pie {
+  display: inline-block;
+  margin-top: 15px;
+  color: #172D3B;
+  font-size: 12px;
+  font-weight: 800;
+  background: #F5B942;
+  padding: 8px 15px;
+  border-radius: 20px;
+}
+
+/* =========================================
+   SERVICIOS
+========================================= */
+
+.servicios {
+  padding: 90px 0;
+  background: white;
+}
+
+.servicios-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+}
+
+.tarjeta {
+  background: #F4F6F7;
+  padding: 30px 22px;
+  border-radius: 12px;
+  transition: .3s;
+  border-bottom: 4px solid transparent;
+}
+
+.tarjeta:hover {
+  transform: translateY(-7px);
+  border-bottom-color: #F5B942;
+  box-shadow: 0 12px 30px #172D3B15;
+}
+
+.icono {
+  font-size: 38px;
+  margin-bottom: 20px;
+}
+
+.tarjeta h3 {
+  font-size: 17px;
+  margin-bottom: 13px;
+}
+
+.tarjeta p {
+  color: #718087;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* =========================================
+   PRECIOS
+========================================= */
+
+.precios {
+  background: #172D3B;
+  color: white;
+  padding: 85px 0;
+}
+
+.precios-contenido {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 50px;
+}
+
+.precios h2 {
+  color: white;
+}
+
+.precios-contenido > div:first-child p {
+  color: #D0D9DE;
+  line-height: 1.8;
+}
+
+.precio-tarjeta {
+  background: white;
+  color: #172D3B;
+  padding: 35px;
+  border-radius: 15px;
+  min-width: 300px;
+  box-shadow: 0 15px 35px #00000030;
+}
+
+.precio-tarjeta strong {
+  display: block;
+  font-size: 55px;
+  color: #C58A1D;
+}
+
+.precio-tarjeta span {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.precio-tarjeta hr {
+  border: 0;
+  border-top: 1px solid #E1E5E8;
+  margin: 22px 0;
+}
+
+.precio-tarjeta p {
+  font-size: 13px;
+  margin: 14px 0;
+  color: #52616A;
+}
+
+/* =========================================
+   PREGUNTAS FRECUENTES
+========================================= */
+
+.preguntas {
+  padding: 85px 7%;
+  background: #F4F6F7;
+}
+
+.preguntas-lista {
+  max-width: 850px;
+  margin: 0 auto;
+}
+
+.pregunta {
+  background: white;
+  margin-bottom: 14px;
+  border-radius: 10px;
+  border: 1px solid #E1E6E9;
+  overflow: hidden;
+}
+
+.pregunta summary {
+  padding: 21px 55px 21px 24px;
+  color: #172D3B;
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+  list-style: none;
+  position: relative;
+}
+
+.pregunta summary::-webkit-details-marker {
+  display: none;
+}
+
+.pregunta summary::after {
+  content: '+';
+  position: absolute;
+  right: 24px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #D69B22;
+  font-size: 26px;
+}
+
+.pregunta[open] summary::after {
+  content: '−';
+}
+
+.pregunta p {
+  padding: 0 24px 22px;
+  margin: 0;
+  color: #64727A;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.preguntas-contacto {
+  text-align: center;
+  margin-top: 40px;
+}
+
+.preguntas-contacto p {
+  color: #172D3B;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+/* =========================================
+   ZONA DE SERVICIO
+========================================= */
+
+.zona {
+  background: #F4F6F7;
+  padding: 85px 0;
+  text-align: center;
+}
+
+.zona p {
+  max-width: 650px;
+  margin: auto;
+}
+
+/* =========================================
+   CONTACTO Y FORMULARIO
+========================================= */
+
+.contacto {
+  padding: 85px 0;
+  text-align: center;
+}
+
+.contacto > .contenedor > p {
+  margin-bottom: 12px;
+}
+
+.formulario-solicitud {
+  max-width: 850px;
+  margin: 45px auto;
+  padding: 40px;
+  background: #F4F6F7;
+  border-radius: 18px;
+  text-align: left;
+  box-shadow: 0 12px 35px #172D3B12;
+}
+
+.formulario-solicitud h3 {
+  color: #172D3B;
+  font-size: 26px;
+  margin-bottom: 12px;
+}
+
+.formulario-solicitud > p {
+  margin-bottom: 30px;
+  color: #64727A;
+}
+
+.formulario-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 22px;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.campo-completo {
+  grid-column: 1 / -1;
+}
+
+.campo label {
+  color: #172D3B;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.campo input,
+.campo select,
+.campo textarea {
+  width: 100%;
+  padding: 15px;
+  border: 1px solid #D5DDE1;
+  border-radius: 8px;
+  background: white;
+  color: #172D3B;
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+  transition: .3s;
+}
+
+.campo input:focus,
+.campo select:focus,
+.campo textarea:focus {
+  border-color: #F5B942;
+  box-shadow: 0 0 0 3px #F5B94230;
+}
+
+.campo textarea {
+  resize: vertical;
+}
+
+.boton-enviar,
+.boton-whatsapp {
+  width: 100%;
+  margin-top: 15px;
+  padding: 17px;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.boton-enviar {
+  margin-top: 25px;
+  border: none;
+  background: #F5B942;
+  color: #172D3B;
+}
+
+.boton-enviar:hover {
+  background: #E5A725;
+  transform: translateY(-2px);
+}
+
+.boton-enviar:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.boton-whatsapp {
+  border: 2px solid #172D3B;
+  background: #172D3B;
+  color: white;
+}
+
+.boton-whatsapp:hover {
+  background: #F5B942;
+  color: #172D3B;
+  border-color: #F5B942;
+  transform: translateY(-2px);
+}
+
+.mensaje-estado {
+  margin-top: 20px;
+  padding: 15px;
+  border-radius: 8px;
+  background: white;
+  color: #172D3B;
+  font-weight: 600;
+  text-align: center;
+}
+
+.aviso-fotografias {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 30px;
+  margin-bottom: 5px;
+  padding: 20px;
+  background: #FFF8E8;
+  border: 1px solid #F5B942;
+  border-radius: 12px;
+  text-align: left;
+}
+
+.icono-foto {
+  font-size: 32px;
+  flex-shrink: 0;
+}
+
+.aviso-fotografias strong {
+  display: block;
+  color: #172D3B;
+  font-size: 16px;
+  margin-bottom: 6px;
+}
+
+.aviso-fotografias p {
+  color: #64727A;
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* TARJETAS DE CONTACTO */
+
+.contacto-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 22px;
+  max-width: 850px;
+  margin: 35px auto;
+}
+
+.contacto-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 30px 20px;
+  border-radius: 14px;
+  background: #F4F6F7;
+  color: #172D3B;
+  text-decoration: none;
+  transition: .3s;
+}
+
+.contacto-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 30px #172D3B15;
+}
+
+.contacto-icono {
+  font-size: 35px;
+  margin-bottom: 12px;
+}
+
+.contacto-card h3 {
+  font-size: 19px;
+  margin-bottom: 10px;
+}
+
+.contacto-card p {
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+
+.contacto-card strong {
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+
+.contacto-nota {
+  font-weight: 700;
+  color: #64727A;
+}
+
+/* =========================================
+   PIE DE PÁGINA
+========================================= */
+
+footer {
+  position: relative;
+  background: #101F29;
+  color: white;
+  text-align: center;
+  padding: 45px 0;
+}
+
+footer h3 {
+  color: #F5B942;
+  font-size: 23px;
+  margin-bottom: 12px;
+}
+
+footer p {
+  color: #C7D1D7;
+  margin-bottom: 10px;
+  font-size: 13px;
+}
+
+footer small {
+  display: block;
+  margin-top: 25px;
+  color: #9BAAB3;
+  font-size: 11px;
+}
+
+/* =========================================
+   BOTÓN FLOTANTE DE WHATSAPP
+========================================= */
+
+.whatsapp-flotante {
+  position: fixed;
+  right: 25px;
+  bottom: 25px;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 15px 22px;
+  background: #25D366;
+  color: white;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 800;
+  border-radius: 50px;
+  box-shadow: 0 5px 20px #00000030;
+  transition: .3s;
+}
+
+.whatsapp-flotante:hover {
+  background: #172D3B;
+  color: white;
+  transform: translateY(-4px);
+}
+
+.whatsapp-flotante span:first-child {
+  font-size: 23px;
+}
+
+/* =========================================
+   TABLETS
+========================================= */
+
+@media (max-width: 950px) {
+  .hero-contenido {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-imagen {
+    max-width: 650px;
+    margin: auto;
+  }
+
+  .servicios-grid,
+  .confianza-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .opiniones-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* =========================================
+   MÓVILES
+========================================= */
+
+@media (max-width: 600px) {
+  .contenedor {
+    width: 90%;
+  }
+
+  .cabecera {
+    padding: 18px 0;
+  }
+
+  .navegacion {
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 12px;
+    position: relative;
+  }
+
+  .logo {
+    font-size: 19px;
+  }
+
+  .menu-movil {
+    display: block;
+  }
+
+  nav {
+    display: none;
+    position: absolute;
+    top: calc(100% + 18px);
+    left: 0;
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    background: #172D3B;
+    padding: 10px 20px;
+    border-top: 2px solid #F5B942;
+    border-radius: 0 0 10px 10px;
+    box-shadow: 0 12px 25px #00000030;
+  }
+
+  nav.menu-abierto {
+    display: flex;
+  }
+
+  nav a {
+    display: block;
+    padding: 15px 5px;
+    font-size: 14px;
+    border-bottom: 1px solid #ffffff20;
+  }
+
+  nav a:last-child {
+    border-bottom: none;
+  }
+
+  .hero {
+    padding: 55px 0;
+  }
+
+  .hero-texto h1 {
+    font-size: 34px;
+  }
+
+  .nombre-manitas {
+    font-size: 17px;
+  }
+
+  .precio-hero strong {
+    font-size: 45px;
+  }
+
+  .hero-imagen img {
+    height: 280px;
+  }
+
+  .imagen-etiqueta {
+    left: -5px;
+    bottom: 12px;
+    padding: 14px;
+  }
+
+  .servicios,
+  .zona,
+  .contacto {
+    padding: 60px 0;
+  }
+
+  .confianza,
+  .opiniones,
+  .preguntas {
+    padding: 60px 5%;
+  }
+
+  .titulo-seccion h2,
+  .precios h2,
+  .zona h2,
+  .contacto h2 {
+    font-size: 28px;
+  }
+
+  .titulo-confianza h2,
+  .titulo-opiniones h2,
+  .titulo-preguntas h2 {
+    font-size: 25px;
+  }
+
+  .servicios-grid,
+  .confianza-grid,
+  .opiniones-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .precios-contenido {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .precio-tarjeta {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .formulario-solicitud {
+    padding: 22px 17px;
+  }
+
+  .formulario-grid,
+  .contacto-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .campo-completo {
+    grid-column: auto;
+  }
+
+  .aviso-fotografias {
+    align-items: flex-start;
+    padding: 16px;
+  }
+
+  .pregunta summary {
+    font-size: 14px;
+    padding: 18px 45px 18px 17px;
+  }
+
+  .pregunta p {
+    padding: 0 17px 18px;
+  }
+
+  .whatsapp-flotante {
+    right: 15px;
+    bottom: 15px;
+    padding: 13px 18px;
+    font-size: 14px;
+  }
+}
+
+/* =========================================
+   GALERÍA DE TRABAJOS
+========================================= */
+
+.galeria {
+  padding: 90px 20px;
+  background: #f4f6f8;
+}
+
+.galeria .titulo-seccion {
+  text-align: center;
+  margin-bottom: 45px;
+}
+
+.galeria .titulo-seccion h2 {
+  color: #172D3B;
+  font-size: 36px;
+  margin: 15px 0;
+}
+
+.galeria .titulo-seccion p {
+  color: #64727c;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.galeria-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 25px;
+}
+
+.galeria-tarjeta {
+  background: #ffffff;
+  border-radius: 16px;
+  overflow: hidden;
+  text-align: center;
+  padding-bottom: 25px;
+  box-shadow: 0 5px 20px rgba(23, 45, 59, 0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.galeria-tarjeta:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 12px 28px rgba(23, 45, 59, 0.14);
+}
+
+.galeria-imagen {
+  height: 190px;
+  background: #172D3B;
+  color: #F5B942;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 65px;
+}
+
+.galeria-tarjeta h3 {
+  color: #172D3B;
+  font-size: 19px;
+  margin: 22px 12px 10px;
+}
+
+.galeria-tarjeta p {
+  color: #64727c;
+  font-size: 14px;
+  line-height: 1.6;
+  padding: 0 15px;
+}
+
+.galeria-tarjeta span {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 7px 12px;
+  background: #fff4d8;
+  color: #795512;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* TABLET */
+
+@media (max-width: 900px) {
+  .galeria-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* MÓVIL */
+
+@media (max-width: 600px) {
+  .galeria {
+    padding: 65px 18px;
+  }
+
+  .galeria .titulo-seccion h2 {
+    font-size: 28px;
+  }
+
+  .galeria-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .galeria-imagen {
+    height: 180px;
+  }
+}

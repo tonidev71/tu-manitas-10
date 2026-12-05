@@ -1,0 +1,26 @@
+
+{
+  "name": "TU MANITAS 10 - Antonio Baena Moreno",
+  "short_name": "Tu Manitas 10",
+  "description": "Pequeños arreglos, grandes soluciones. Servicios a domicilio en La Carlota y alrededores.",
+  "theme_color": "#172D3B",
+  "background_color": "#172D3B",
+  "display": "standalone",
+  "orientation": "portrait",
+  "scope": "/",
+  "start_url": "/",
+  "icons": [
+    {
+      "src": "icons/icon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
