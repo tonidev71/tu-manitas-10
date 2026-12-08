@@ -1,3 +1,4 @@
+
 <header class="cabecera">
   <div class="contenedor navegacion">
 
@@ -52,7 +53,7 @@
         </div>
 
         <p class="ventajas">
-          ✓ Desplazamiento gratuito<br>
+          ✓ Primeros 5 km de desplazamiento gratis<br>
           ✓ Herramientas incluidas<br>
           ✓ Servicio mínimo de 1 hora
         </p>
@@ -60,13 +61,22 @@
         <a href="#contacto" class="boton-principal">
           SOLICITAR SERVICIO
         </a>
+        <button type="button" class="boton-instalar" [hidden]="aplicacionInstalada()" (click)="instalarAplicacion()">
+          <span>📲</span> INSTALAR TU MANITAS 10
+        </button>
+
+        <div class="ayuda-iphone" *ngIf="mostrarAyudaIphone()">
+          En iPhone: pulsa Compartir en Safari y después
+          «Añadir a pantalla de inicio».
+        </div>
+
+
 
       </div>
 
       <div class="hero-imagen">
 
-        <img src="/portada-tu-manitas-10-final.png"
-         alt="TU MANITAS 10 - Antonio Baena Moreno">
+        <img src="/portada-tu-manitas-10-final.png" alt="TU MANITAS 10 - Antonio Baena Moreno">
 
         <div class="imagen-etiqueta">
           <strong>30 km</strong>
@@ -200,48 +210,106 @@
   </section>
 
   <!-- GALERÍA DE TRABAJOS -->
-  <section class="galeria" id="galeria">
-    <div class="contenedor">
-      <div class="titulo-seccion">
-        <span class="etiqueta">NUESTRO TRABAJO</span>
-        <h2>Galería de trabajos</h2>
-        <p>
-          Pequeños arreglos y soluciones para tu hogar.
-          Próximamente podrás ver aquí fotografías de nuestros trabajos.
-        </p>
-      </div>
 
-      <div class="galeria-grid">
-        <div class="galeria-tarjeta">
-          <div class="galeria-imagen">🔧</div>
-          <h3>Reparaciones del hogar</h3>
-          <p>Pequeños arreglos y mantenimiento.</p>
-          <span>Fotografías próximamente</span>
-        </div>
+<section class="galeria" id="galeria">
+  <div class="contenedor">
 
-        <div class="galeria-tarjeta">
-          <div class="galeria-imagen">🚰</div>
-          <h3>Fontanería</h3>
-          <p>Grifos, cisternas y pequeñas reparaciones.</p>
-          <span>Fotografías próximamente</span>
-        </div>
-
-        <div class="galeria-tarjeta">
-          <div class="galeria-imagen">🪑</div>
-          <h3>Montaje de muebles</h3>
-          <p>Montaje, estanterías y pequeños ajustes.</p>
-          <span>Fotografías próximamente</span>
-        </div>
-
-        <div class="galeria-tarjeta">
-          <div class="galeria-imagen">💡</div>
-          <h3>Electricidad básica</h3>
-          <p>Enchufes, interruptores y luces.</p>
-          <span>Fotografías próximamente</span>
-        </div>
-      </div>
+    <div class="titulo-seccion">
+      <span class="etiqueta">NUESTRO TRABAJO</span>
+      <h2>Galería de trabajos</h2>
+      <p>
+        Descubre algunos de los trabajos y reparaciones
+        realizados por TU MANITAS 10.
+      </p>
     </div>
-  </section>
+
+    <!-- ACCESO ADMINISTRADOR -->
+    <div class="admin-galeria">
+
+      <button
+        type="button"
+        class="boton-admin"
+        *ngIf="!sesionActiva()"
+        (click)="panelAdministrador.set(!panelAdministrador())">
+        🔐 Acceso administrador
+      </button>
+
+      <div class="login-galeria" *ngIf="panelAdministrador() && !sesionActiva()">
+        <h3>Acceso privado</h3>
+
+        <input
+          type="email"
+          placeholder="Correo electrónico"
+          [value]="correoAdmin()"
+          (input)="correoAdmin.set($any($event.target).value)">
+
+        <input
+          type="password"
+          placeholder="Contraseña"
+          [value]="claveAdmin()"
+          (input)="claveAdmin.set($any($event.target).value)">
+
+        <button type="button" (click)="iniciarSesionAdmin()">
+          Iniciar sesión
+        </button>
+      </div>
+
+      <div class="controles-admin" *ngIf="sesionActiva()">
+        <p>Sesión de administrador activa</p>
+
+        <label class="boton-subir">
+          📸 Añadir fotografías
+          <input
+            type="file"
+            accept="image/*"
+            (change)="subirFoto($event)"
+            [disabled]="subiendoFoto()">
+        </label>
+
+        <button type="button" (click)="cerrarSesionAdmin()">
+          Cerrar sesión
+        </button>
+      </div>
+
+      <p class="mensaje-galeria" *ngIf="estadoGaleria()">
+        {{ estadoGaleria() }}
+      </p>
+
+      <p *ngIf="subiendoFoto()">
+        Subiendo fotografía...
+      </p>
+    </div>
+
+    <!-- FOTOGRAFÍAS -->
+    <div class="galeria-grid">
+
+      <div class="galeria-vacia" *ngIf="cargandoFotos()">
+        Cargando fotografías...
+      </div>
+
+      <div class="galeria-vacia"
+           *ngIf="!cargandoFotos() && fotos().length === 0">
+        Próximamente podrás ver aquí fotografías de nuestros trabajos.
+      </div>
+
+      <div class="galeria-tarjeta" *ngFor="let foto of fotos()">
+        <img
+          [src]="foto.url"
+          [alt]="'Trabajo realizado por TU MANITAS 10'">
+
+        <button
+          type="button"
+          class="boton-eliminar-foto"
+          *ngIf="sesionActiva()"
+          (click)="eliminarFoto(foto)">
+          🗑️ Eliminar
+        </button>
+      </div>
+
+    </div>
+
+  </div>
+</section>
 
 
   <section class="precios" id="precios">
@@ -256,7 +324,7 @@
         <strong>10 €</strong>
         <span>POR HORA</span>
         <hr>
-        <p>Desplazamiento gratuito</p>
+        <p>Primeros 5 km gratis; después, 0,30 € por cada km adicional (hasta 30 km)</p>
         <p>Herramientas incluidas</p>
         <p>Mínimo 1 hora</p>
         <p>Materiales a cargo del cliente</p>
@@ -285,7 +353,7 @@
 
         <details class="pregunta">
           <summary>¿El desplazamiento tiene algún coste?</summary>
-          <p>No. El desplazamiento es gratuito dentro de nuestra zona de servicio, hasta 30 km desde La Carlota.</p>
+          <p>Los primeros 5 km desde La Carlota son gratuitos. A partir del sexto kilómetro, se cobran 0,30 € por cada kilómetro adicional, hasta un máximo de 30 km. Para distancias superiores, consulta disponibilidad.</p>
         </details>
 
         <details class="pregunta">
