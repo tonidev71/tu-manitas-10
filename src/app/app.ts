@@ -257,6 +257,12 @@ export class App implements OnInit {
       return;
     }
 
+    if (archivo.size === 0) {
+      this.estadoGaleria.set('La fotografía está vacía. Selecciona otra imagen.');
+      input.value = '';
+      return;
+    }
+
     this.subiendoFoto.set(true);
     this.estadoGaleria.set('');
 
@@ -277,19 +283,44 @@ export class App implements OnInit {
         );
       }
 
+      // Leer la fotografía mediante FileReader
+      const contenido = await new Promise<ArrayBuffer>((resolve, reject) => {
+        const lector = new FileReader();
+
+        lector.onload = () => {
+          if (lector.result instanceof ArrayBuffer) {
+            resolve(lector.result);
+          } else {
+            reject(
+              new Error('No se han podido leer los datos de la fotografía.')
+            );
+          }
+        };
+
+        lector.onerror = () => {
+          reject(new Error('Safari no ha podido leer la fotografía.'));
+        };
+
+        lector.readAsArrayBuffer(archivo);
+      });
+
+      if (contenido.byteLength === 0) {
+        throw new Error('La fotografía no contiene datos.');
+      }
+
       // Preparar el nombre de la fotografía
       const nombreSeguro = archivo.name
         .normalize('NFD')
         .replace(/[\u0300-\u036f]/g, '')
         .replace(/[^a-zA-Z0-9._-]/g, '-');
 
-      const nombreArchivo = `${Date.now()}-${nombreSeguro}`;
+      const nombreArchivo = `${Date.now()}-${nombreSeguro || 'fotografia.jpg'}`;
 
-      // Subir fotografía a Supabase
+      // Subir los datos de la fotografía a Supabase
       const { error } = await supabase.storage
         .from('fotos-trabajos')
-        .upload(nombreArchivo, archivo, {
-          contentType: archivo.type,
+        .upload(nombreArchivo, contenido, {
+          contentType: archivo.type || 'application/octet-stream',
           upsert: false
         });
 
