@@ -1,7 +1,19 @@
 
-import { Component, signal, HostListener, OnInit, inject, PLATFORM_ID } from '@angular/core';
+import {
+  Component,
+  signal,
+  HostListener,
+  OnInit,
+  inject,
+  PLATFORM_ID,
+  ApplicationRef
+} from '@angular/core';
+
 import { FormsModule, NgForm } from '@angular/forms';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
+import { SwUpdate } from '@angular/service-worker';
+import { filter, take } from 'rxjs';
+
 import emailjs from '@emailjs/browser';
 import { supabase } from './supabase';
 
@@ -18,6 +30,8 @@ interface FotoTrabajo {
 })
 export class App implements OnInit {
   private platformId = inject(PLATFORM_ID);
+  private appRef = inject(ApplicationRef);
+  private swUpdate = inject(SwUpdate);
 
   protected readonly title = signal('tu-manitas-10');
 
@@ -45,8 +59,41 @@ export class App implements OnInit {
     if (isPlatformBrowser(this.platformId)) {
       this.comprobarInstalacion();
       this.iniciarGaleria();
+      this.comprobarActualizacion();
     }
   }
+
+  // ACTUALIZACIÓN AUTOMÁTICA DE LA PWA
+
+  private comprobarActualizacion(): void {
+    if (!this.swUpdate.isEnabled) {
+      return;
+    }
+
+    this.swUpdate.versionUpdates.subscribe(evento => {
+      if (evento.type === 'VERSION_READY') {
+        this.swUpdate.activateUpdate()
+          .then(() => {
+            window.location.reload();
+          })
+          .catch(error => {
+            console.error('Error al actualizar la aplicación:', error);
+          });
+      }
+    });
+
+    this.appRef.isStable
+      .pipe(
+        filter((estable): estable is true => estable),
+        take(1)
+      )
+      .subscribe(() => {
+        this.swUpdate.checkForUpdate().catch(error => {
+          console.error('Error al comprobar actualizaciones:', error);
+        });
+      });
+  }
+
   // INSTALACIÓN PWA
 
   @HostListener('window:beforeinstallprompt', ['$event'])
@@ -190,6 +237,8 @@ export class App implements OnInit {
     this.estadoGaleria.set('Has cerrado la sesión de administrador.');
   }
 
+  // SUBIR FOTOGRAFÍAS
+
   async subirFoto(evento: Event): Promise<void> {
     const input = evento.target as HTMLInputElement;
     const archivo = input.files?.[0];
@@ -211,33 +260,63 @@ export class App implements OnInit {
     this.subiendoFoto.set(true);
     this.estadoGaleria.set('');
 
-    const nombreSeguro = archivo.name
-      .normalize('NFD')
-      .replace(/[\u0300-\u036f]/g, '')
-      .replace(/[^a-zA-Z0-9._-]/g, '-');
+    try {
+      // Comprobar la sesión de administrador
+      const { data: sesionData, error: errorSesion } =
+        await supabase.auth.getSession();
 
-    const nombreArchivo = `${Date.now()}-${nombreSeguro}`;
+      if (errorSesion) {
+        throw new Error(
+          'Error al comprobar la sesión: ' + errorSesion.message
+        );
+      }
 
-    const { error } = await supabase.storage
-      .from('fotos-trabajos')
-      .upload(nombreArchivo, archivo, {
-        contentType: archivo.type,
-        upsert: false
-      });
+      if (!sesionData.session) {
+        throw new Error(
+          'No hay una sesión de administrador activa. Inicia sesión de nuevo.'
+        );
+      }
 
-    this.subiendoFoto.set(false);
-    input.value = '';
+      // Preparar el nombre de la fotografía
+      const nombreSeguro = archivo.name
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/[^a-zA-Z0-9._-]/g, '-');
 
-    if (error) {
-      console.error('Error al subir fotografía:', error);
-      this.estadoGaleria.set(
-        'No se ha podido subir la fotografía. Comprueba los permisos.'
-      );
-      return;
+      const nombreArchivo = `${Date.now()}-${nombreSeguro}`;
+
+      // Subir fotografía a Supabase
+      const { error } = await supabase.storage
+        .from('fotos-trabajos')
+        .upload(nombreArchivo, archivo, {
+          contentType: archivo.type,
+          upsert: false
+        });
+
+      if (error) {
+        console.error('Error al subir fotografía:', error);
+
+        throw new Error(
+          `Supabase: ${error.message} (código: ${error.statusCode ?? 'desconocido'})`
+        );
+      }
+
+      this.estadoGaleria.set('¡Fotografía subida correctamente!');
+      await this.cargarFotos();
+
+    } catch (error: unknown) {
+      console.error('Error completo al subir fotografía:', error);
+
+      const mensaje = error instanceof Error
+        ? error.message
+        : 'Error desconocido al subir la fotografía.';
+
+      this.estadoGaleria.set(mensaje);
+
+    } finally {
+      this.subiendoFoto.set(false);
+      input.value = '';
     }
-
-    this.estadoGaleria.set('¡Fotografía subida correctamente!');
-    await this.cargarFotos();
   }
 
   async eliminarFoto(foto: FotoTrabajo): Promise<void> {
