@@ -1,4 +1,3 @@
-
 <header class="cabecera">
   <div class="contenedor navegacion">
 
@@ -211,105 +210,85 @@
 
   <!-- GALERÍA DE TRABAJOS -->
 
-<section class="galeria" id="galeria">
-  <div class="contenedor">
+  <section class="galeria" id="galeria">
+    <div class="contenedor">
 
-    <div class="titulo-seccion">
-      <span class="etiqueta">NUESTRO TRABAJO</span>
-      <h2>Galería de trabajos</h2>
-      <p>
-        Descubre algunos de los trabajos y reparaciones
-        realizados por TU MANITAS 10.
-      </p>
-    </div>
+      <div class="titulo-seccion">
+        <span class="etiqueta">NUESTRO TRABAJO</span>
+        <h2>Galería de trabajos</h2>
+        <p>
+          Descubre algunos de los trabajos y reparaciones
+          realizados por TU MANITAS 10.
+        </p>
+      </div>
 
-    <!-- ACCESO ADMINISTRADOR -->
-    <div class="admin-galeria">
+      <!-- ACCESO ADMINISTRADOR -->
+      <div class="admin-galeria">
 
-      <button
-        type="button"
-        class="boton-admin"
-        *ngIf="!sesionActiva()"
-        (click)="panelAdministrador.set(!panelAdministrador())">
-        🔐 Acceso administrador
-      </button>
-
-      <div class="login-galeria" *ngIf="panelAdministrador() && !sesionActiva()">
-        <h3>Acceso privado</h3>
-
-        <input
-          type="email"
-          placeholder="Correo electrónico"
-          [value]="correoAdmin()"
-          (input)="correoAdmin.set($any($event.target).value)">
-
-        <input
-          type="password"
-          placeholder="Contraseña"
-          [value]="claveAdmin()"
-          (input)="claveAdmin.set($any($event.target).value)">
-
-        <button type="button" (click)="iniciarSesionAdmin()">
-          Iniciar sesión
+        <button type="button" class="boton-admin" *ngIf="!sesionActiva()"
+          (click)="panelAdministrador.set(!panelAdministrador())">
+          🔐 Acceso administrador
         </button>
+
+        <div class="login-galeria" *ngIf="panelAdministrador() && !sesionActiva()">
+          <h3>Acceso privado</h3>
+
+          <input type="email" placeholder="Correo electrónico" [value]="correoAdmin()"
+            (input)="correoAdmin.set($any($event.target).value)">
+
+          <input type="password" placeholder="Contraseña" [value]="claveAdmin()"
+            (input)="claveAdmin.set($any($event.target).value)">
+
+          <button type="button" (click)="iniciarSesionAdmin()">
+            Iniciar sesión
+          </button>
+        </div>
+
+        <div class="controles-admin" *ngIf="sesionActiva()">
+          <p>Sesión de administrador activa</p>
+
+          <label class="boton-subir">
+            📸 Añadir fotografías
+            <input type="file" accept="image/*" (change)="subirFoto($event)" [disabled]="subiendoFoto()">
+          </label>
+
+          <button type="button" (click)="cerrarSesionAdmin()">
+            Cerrar sesión
+          </button>
+        </div>
+
+        <p class="mensaje-galeria" *ngIf="estadoGaleria()">
+          {{ estadoGaleria() }}
+        </p>
+
+        <p *ngIf="subiendoFoto()">
+          Subiendo fotografía...
+        </p>
       </div>
 
-      <div class="controles-admin" *ngIf="sesionActiva()">
-        <p>Sesión de administrador activa</p>
+      <!-- FOTOGRAFÍAS -->
+      <div class="galeria-grid">
 
-        <label class="boton-subir">
-          📸 Añadir fotografías
-          <input
-            type="file"
-            accept="image/*"
-            (change)="subirFoto($event)"
-            [disabled]="subiendoFoto()">
-        </label>
+        <div class="galeria-vacia" *ngIf="cargandoFotos()">
+          Cargando fotografías...
+        </div>
 
-        <button type="button" (click)="cerrarSesionAdmin()">
-          Cerrar sesión
-        </button>
-      </div>
+        <div class="galeria-vacia" *ngIf="!cargandoFotos() && fotos().length === 0">
+          Próximamente podrás ver aquí fotografías de nuestros trabajos.
+        </div>
 
-      <p class="mensaje-galeria" *ngIf="estadoGaleria()">
-        {{ estadoGaleria() }}
-      </p>
+        <div class="galeria-tarjeta" *ngFor="let foto of fotos()">
+          <img [src]="foto.url" [alt]="'Trabajo realizado por TU MANITAS 10'">
 
-      <p *ngIf="subiendoFoto()">
-        Subiendo fotografía...
-      </p>
-    </div>
+          <button type="button" class="boton-eliminar-foto" *ngIf="sesionActiva()" (click)="eliminarFoto(foto)">
+            🗑️ Eliminar
+          </button>
+        </div>
 
-    <!-- FOTOGRAFÍAS -->
-    <div class="galeria-grid">
-
-      <div class="galeria-vacia" *ngIf="cargandoFotos()">
-        Cargando fotografías...
-      </div>
-
-      <div class="galeria-vacia"
-           *ngIf="!cargandoFotos() && fotos().length === 0">
-        Próximamente podrás ver aquí fotografías de nuestros trabajos.
-      </div>
-
-      <div class="galeria-tarjeta" *ngFor="let foto of fotos()">
-        <img
-          [src]="foto.url"
-          [alt]="'Trabajo realizado por TU MANITAS 10'">
-
-        <button
-          type="button"
-          class="boton-eliminar-foto"
-          *ngIf="sesionActiva()"
-          (click)="eliminarFoto(foto)">
-          🗑️ Eliminar
-        </button>
       </div>
 
     </div>
-
-  </div>
-</section>
+  </section>
 
 
   <section class="precios" id="precios">
@@ -353,7 +332,8 @@
 
         <details class="pregunta">
           <summary>¿El desplazamiento tiene algún coste?</summary>
-          <p>Los primeros 5 km desde La Carlota son gratuitos. A partir del sexto kilómetro, se cobran 0,30 € por cada kilómetro adicional, hasta un máximo de 30 km. Para distancias superiores, consulta disponibilidad.</p>
+          <p>Los primeros 5 km desde La Carlota son gratuitos. A partir del sexto kilómetro, se cobran 0,30 € por cada
+            kilómetro adicional, hasta un máximo de 30 km. Para distancias superiores, consulta disponibilidad.</p>
         </details>
 
         <details class="pregunta">
@@ -500,9 +480,10 @@
     </div>
   </section>
 
-
+  <a href="#inicio" class="volver-arriba" aria-label="Volver al principio" title="Volver al principio">
+    ↑
+  </a>
 </main>
-
 
 <footer>
   <div class="contenedor">

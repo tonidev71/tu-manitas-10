@@ -1297,4 +1297,167 @@ footer small {
     height: 240px;
   }
 }
+/* =========================================
+   AJUSTE DEL TAMAÑO DE LAS FOTOGRAFÍAS
+   ========================================= */
 
+.galeria-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  max-width: 950px;
+  margin: 0 auto;
+}
+
+.galeria-tarjeta {
+  width: 100%;
+  max-width: 100%;
+  padding-bottom: 10px;
+  border-radius: 12px;
+}
+
+.galeria-tarjeta img {
+  display: block;
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* TABLET */
+@media (max-width: 900px) {
+  .galeria-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+}
+
+/* MÓVIL */
+@media (max-width: 600px) {
+  .galeria-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .galeria-tarjeta img {
+    height: 125px;
+  }
+
+  .boton-eliminar-foto {
+    font-size: 12px;
+    padding: 8px 10px;
+  }
+}
+/* GALERÍA: FOTOGRAFÍAS MÁS PEQUEÑAS */
+
+.galeria-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  max-width: 850px;
+  gap: 15px;
+}
+
+.galeria-tarjeta img {
+  width: 100%;
+  height: 115px !important;
+  object-fit: cover;
+}
+
+.galeria-tarjeta {
+  padding-bottom: 5px;
+}
+
+/* TABLET */
+@media (max-width: 900px) {
+  .galeria-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+}
+
+/* MÓVIL */
+@media (max-width: 600px) {
+  .galeria-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px;
+  }
+
+  .galeria-tarjeta img {
+    height: 95px !important;
+  }
+}
+/* BOTÓN ELIMINAR MÁS PEQUEÑO */
+
+.boton-eliminar-foto {
+  display: block;
+  width: auto;
+  margin: 6px auto;
+  padding: 5px 10px;
+  font-size: 11px;
+  line-height: 1.2;
+  border-radius: 5px;
+}
+
+/* MÓVIL */
+@media (max-width: 600px) {
+  .boton-eliminar-foto {
+    padding: 5px 8px;
+    font-size: 10px;
+    margin: 5px auto;
+  }
+}
+/* FLECHA PARA VOLVER AL PRINCIPIO */
+
+html {
+  scroll-behavior: smooth;
+}
+
+.volver-arriba {
+  position: fixed;
+  right: 30px;
+  bottom: 100px;
+  z-index: 999;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #F5B942;
+  color: #172D3B;
+  font-size: 30px;
+  font-weight: 900;
+  text-decoration: none;
+  border-radius: 50%;
+  box-shadow: 0 4px 15px #00000030;
+  transition: .3s;
+}
+
+.volver-arriba:hover {
+  background: #172D3B;
+  color: #F5B942;
+  transform: translateY(-4px);
+}
+
+/* MÓVIL */
+@media (max-width: 600px) {
+  .volver-arriba {
+    right: 15px;
+    bottom: 85px;
+    width: 42px;
+    height: 42px;
+    font-size: 26px;
+  }
+}
+/* FLECHA VOLVER ARRIBA - MÓVIL */
+@media (max-width: 600px) {
+  .volver-arriba {
+    display: flex !important;
+    position: fixed !important;
+    right: 15px !important;
+    bottom: 90px !important;
+    z-index: 99999 !important;
+    width: 45px !important;
+    height: 45px !important;
+    font-size: 28px !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+  }
+}
